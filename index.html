@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Dev Quiz</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="start">
+        <h1>Web Dev Quiz</h1>
+        <p>
+          8 questions on HTML, CSS and JavaScript, with 15 seconds for each.
+          Press 1–4 to answer from the keyboard.
+        </p>
+        <button id="startBtn" class="primary">Start quiz</button>
+      </section>
+
+      <section id="quiz" hidden>
+        <header>
+          <span id="progress"></span>
+          <span id="score"></span>
+        </header>
+        <div class="timer">
+          <div class="track"><div id="bar"></div></div>
+          <span id="time"></span>
+        </div>
+        <h2 id="question"></h2>
+        <div id="options"></div>
+        <p id="feedback" aria-live="polite"></p>
+        <nav>
+          <button id="prevBtn">Previous</button>
+          <div id="dots"></div>
+          <button id="nextBtn" class="primary">Next</button>
+        </nav>
+      </section>
+
+      <section id="result" hidden>
+        <h2>Your result</h2>
+        <p id="final"></p>
+        <p id="message"></p>
+        <ol id="review"></ol>
+        <button id="retryBtn" class="primary">Try again</button>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

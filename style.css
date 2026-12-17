@@ -1,0 +1,163 @@
+:root {
+  --bg: #e9eefb;
+  --card: #fff;
+  --ink: #172554;
+  --line: #c7d2ee;
+  --blue: #2846d8;
+  --yellow: #ffcb2f;
+  --green: #137a4b;
+  --red: #c22f45;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    1rem/1.5 "Trebuchet MS",
+    "Segoe UI",
+    sans-serif;
+}
+.app {
+  width: 100%;
+  max-width: 620px;
+  padding: 28px;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 var(--blue);
+}
+h1 {
+  font-size: 2.4rem;
+  margin: 0 0 8px;
+}
+h2 {
+  font-size: 1.35rem;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  cursor: pointer;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+}
+.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+header,
+nav,
+.timer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.timer {
+  margin-top: 12px;
+}
+.track {
+  flex: 1;
+  height: 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#bar {
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.1s linear;
+}
+.timer.low #bar {
+  background: var(--red);
+}
+.timer span {
+  min-width: 3ch;
+  text-align: right;
+  font-weight: bold;
+}
+#options {
+  display: grid;
+  gap: 10px;
+}
+.option {
+  text-align: left;
+}
+.option:not(:disabled):hover {
+  border-color: var(--blue);
+}
+.option.correct {
+  border-color: var(--green);
+  background: #e1f5ea;
+  font-weight: bold;
+}
+.option.wrong {
+  border-color: var(--red);
+  background: #fde7ea;
+}
+#feedback {
+  min-height: 1.5em;
+  font-weight: bold;
+}
+#dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.dot {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+}
+.dot.right {
+  background: var(--green);
+  border-color: var(--green);
+}
+.dot.miss {
+  background: var(--red);
+  border-color: var(--red);
+}
+.dot.current {
+  outline: 3px solid var(--yellow);
+}
+#final {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+}
+#review li {
+  margin-bottom: 10px;
+}
+@media (max-width: 480px) {
+  .app {
+    padding: 18px;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+  #dots {
+    order: -1;
+    width: 100%;
+  }
+}
